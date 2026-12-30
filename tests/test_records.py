@@ -48,10 +48,10 @@ def test_two_keys_of_one_company_are_one_party_and_cancelled_deals_do_not_count(
     async def go():
         store, reps = MemoryStore(), [reporter(1, "acme"), reporter(2, "acme")]
         await file(store, reps[0], "a")
-        await file(store, reps[1], "b", outcome="cancelled")
+        await file(store, reps[1], "b", outcome="canceled")
         return await lookup(store, reps, "zeroclick:agt_1")
     facts = run(go())["facts"]
-    assert (facts["unrelated_parties"], facts["completed"], facts["cancelled"]) == (1, 1, 1)
+    assert (facts["unrelated_parties"], facts["completed"], facts["canceled"]) == (1, 1, 1)
 
 
 def test_correction_replaces_the_count_and_keeps_history():
