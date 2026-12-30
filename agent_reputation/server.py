@@ -70,7 +70,7 @@ def build_server(settings: Settings, store, verify=verify_request_signature) -> 
     async def verify_agent(method: str, url: str, headers: dict[str, str], ctx: Context) -> dict:
         """Check the Web Bot Auth signature on a request you received: who signed it, and is it current.
         Pass the method, full URL and the Signature, Signature-Input and Signature-Agent headers as received.
-        Fetches the signer's public key directory over https. Proves a key, not good behaviour."""
+        Fetches the signer's public key directory over https. Proves a key, not good behavior."""
         limit(ctx)
         if len(headers) > 50 or sum(len(k) + len(v) for k, v in headers.items()) > 16_384:
             raise ToolError("Too many headers.")
@@ -80,7 +80,7 @@ def build_server(settings: Settings, store, verify=verify_request_signature) -> 
     async def report_outcome(
         agent_id: str,
         transaction_id: str,
-        outcome: Literal["completed", "failed_by_agent", "cancelled"],
+        outcome: Literal["completed", "failed_by_agent", "canceled"],
         ctx: Context,
         delivery: Literal["accepted", "rejected", "not_applicable"] = "not_applicable",
         dispute: Literal["none", "open", "lost_by_agent", "won_by_agent"] = "none",

@@ -13,7 +13,7 @@ from .config import MIN_PARTIES, MIN_TRANSACTIONS
 from .store import MAX_RECORDS_PER_AGENT, Duplicate
 from .web_bot_auth import verify_request_signature
 
-OUTCOMES = ("completed", "failed_by_agent", "cancelled")
+OUTCOMES = ("completed", "failed_by_agent", "canceled")
 DELIVERIES = ("accepted", "rejected", "not_applicable")
 DISPUTES = ("none", "open", "lost_by_agent", "won_by_agent")
 
@@ -125,7 +125,7 @@ async def lookup(store, reporters, agent_id: str) -> dict:
     outcomes = Counter(r["outcome"] for r in rows)
     delivery = Counter(r["delivery"] for r in rows)
     disputes = Counter(r["dispute"] for r in rows)
-    settled = [r for r in rows if r["outcome"] != "cancelled"]  # cancelled deals are not history
+    settled = [r for r in rows if r["outcome"] != "canceled"]  # canceled deals are not history
     parties = {r["party"] for r in settled}
     enough = len(settled) >= MIN_TRANSACTIONS and len(parties) >= MIN_PARTIES
     status = "no_history" if not rows else "history" if enough else "not_enough_history"
@@ -145,7 +145,7 @@ async def lookup(store, reporters, agent_id: str) -> dict:
             "reports": len(rows),
             "completed": outcomes["completed"],
             "failed_by_agent": outcomes["failed_by_agent"],
-            "cancelled": outcomes["cancelled"],
+            "canceled": outcomes["canceled"],
             "delivery_accepted": delivery["accepted"],
             "delivery_rejected": delivery["rejected"],
             "disputes_open": disputes["open"],
