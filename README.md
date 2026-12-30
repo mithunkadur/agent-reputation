@@ -6,7 +6,7 @@ Facts about an AI agent's past transactions, served over MCP. Counts with source
 
 | Tool | Access | What it does |
 | --- | --- | --- |
-| `lookup_agent` | anyone, read-only | Counts of completed, failed and cancelled transactions, delivery verdicts, disputes, unrelated parties, signed identity, sources and dates |
+| `lookup_agent` | anyone, read-only | Counts of completed, failed and canceled transactions, delivery verdicts, disputes, unrelated parties, signed identity, sources and dates |
 | `verify_agent` | anyone, read-only | Checks a Web Bot Auth signature. Not yet tested against third-party signers |
 | `report_outcome` | allowlisted reporters | The other side of a transaction files what happened, and can correct it later |
 

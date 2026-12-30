@@ -29,7 +29,7 @@ needs to know whether that bidder pays and completes. The order we expect:
 1. Outcomes from real transactions (this repository).
 2. Signed identity on both sides, buyer agents and merchant agents.
 3. Offers with real-time inventory and pricing context, published by the merchant's system.
-4. Bidding, with commitments recorded as outcomes: bid honoured, bid withdrawn, stock held and released.
+4. Bidding, with commitments recorded as outcomes: bid honored, bid withdrawn, stock held and released.
 
 Guardrails to design before bidding exists: the merchant sets price floors and limits, a person can stop
 it, every price an agent was quoted is logged, and pricing must not use facts about the buyer that the
